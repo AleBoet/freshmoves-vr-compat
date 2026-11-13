@@ -33,7 +33,8 @@ To use this compatibility patch, make sure you have the following installed:
 2. **Mod Loader:** `Fabric`
 3. **[Vivecraft](https://modrinth.com/mod/vivecraft)** (Official VR mod for Minecraft)
 4. **[Fresh Moves](https://www.curseforge.com/minecraft/texture-packs/fresh-moves)** (Animated player expressions resource pack)
-5. **[Entity Model Features (EMF)](https://modrinth.com/mod/entity-model-features)** & **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)** (Required by Fresh Moves)
+5. **Configure your Skin:** Make sure your player skin follows the official **[Fresh Moves](https://modrinth.com/resourcepack/fresh-moves) skin format** (eye placement/template), otherwise the animated eye expressions will not align properly.
+6. **[Entity Model Features (EMF)](https://modrinth.com/mod/entity-model-features)** & **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)** (Required by Fresh Moves)
 
 ---
 
