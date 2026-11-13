@@ -11,6 +11,11 @@ Built to bring expressive, dynamic facial animations and eye tracking/wrist-driv
 - **Seamless EMF Integration:** Ensures custom player model animations from Fresh Moves render properly without breaking Vivecraft's VR player model transformations.
 - **Zero Original Asset Redistribution:** Contains strictly compatibility logic—requires the official Vivecraft mod and Fresh Moves resource pack installed separately.
 
+<img width="759" height="824" alt="Screenshot 2026-06-13 150625" src="https://github.com/user-attachments/assets/5db77c58-e3f9-4fc5-ab49-b64efeef184e" />
+
+<img width="711" height="760" alt="Screenshot 2026-06-13 151747" src="https://github.com/user-attachments/assets/aaa51a41-a123-49ab-b7cb-abc6f49ea35f" />
+
+
 ---
 
 ## 📦 Requirements & Dependencies
