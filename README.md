@@ -7,8 +7,8 @@ Built to bring expressive, dynamic facial animations and eye tracking/wrist-driv
 
 ## ✨ Features
 
-- **VR-Driven Eye & Facial Animations:** Maps Vivecraft controller/wrist orientation (specifically right-hand tracking) to drive Fresh Moves eye movement dynamically in VR.
-- **Seamless EMF Integration:** Ensures custom player model animations from Fresh Moves render properly without breaking Vivecraft's VR player model transformations.
+- **VR-Driven Eye & Facial Animations:** Maps Vivecraft controller/wrist orientation (specifically right-hand tracking controller) to drive Fresh Moves eye movement dynamically in VR.
+- **Seamless EMF Integration:** Ensures custom player model animations from Fresh Moves render properly without breaking Vivecraft's VR player face model.
 - **Zero Original Asset Redistribution:** Contains strictly compatibility logic—requires the official Vivecraft mod and Fresh Moves resource pack installed separately.
 
 <img width="759" height="824" alt="Screenshot 2026-06-13 150625" src="https://github.com/user-attachments/assets/5db77c58-e3f9-4fc5-ab49-b64efeef184e" />
@@ -22,8 +22,8 @@ Built to bring expressive, dynamic facial animations and eye tracking/wrist-driv
 
 To use this compatibility patch, make sure you have the following installed:
 
-1. **Minecraft:** `[1.21.11 / 26.2 — inserisci le versioni supportate]`
-2. **Mod Loader:** `[Fabric / NeoForge]`
+1. **Minecraft:** `[1.21.11 / 26.2]`
+2. **Mod Loader:** `[Fabric]`
 3. **[Vivecraft](https://modrinth.com/mod/vivecraft)** (Official VR mod for Minecraft)
 4. **[Fresh Moves](https://www.curseforge.com/minecraft/texture-packs/fresh-moves)** (Animated player expressions resource pack)
 5. **[Entity Model Features (EMF)](https://modrinth.com/mod/entity-model-features)** & **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)** (Required by Fresh Moves)
@@ -36,20 +36,22 @@ To use this compatibility patch, make sure you have the following installed:
 2. Place the official **Fresh Moves** resource pack in your `resourcepacks` folder and enable it in-game.
 3. Drop the compiled `.jar` from the [Releases](../../releases) page into your `mods` folder.
 4. Launch Minecraft in VR and enjoy expressive player animations!
+5. Doesn't work? Ensure to toggle Fresh Moves texture pack from resource pack options and to re-enable
+6. Bugs or advices? Feeback here!
 
 ---
 
 ## 🗺️ Roadmap
 
-- [x] Basic wrist-orientation to eye-movement mapping for VR immersion.
-- [ ] Support for native hardware **Eye Tracking** (for compatible VR headsets) to drive Fresh Moves eye expressions directly.
+- [x] Basic right wrist-orientation to eye-movement mapping for VR immersion.
+- [ ] Support for native hardware **Eye Tracking** (for compatible VR headsets) to drive Fresh Moves eye expressions directly and indipendently from using the right wrist.
 - [ ] Multi-version branch maintenance (`1.21.11`, `26.2`, and future releases).
 
 ---
 
 ## 🙏 Credits & Acknowledgments
 
-This project is an independent compatibility addon created for personal VR content creation and shared with the community. **All credit for the core technologies and assets belongs to their respective original creators:**
+This project is an independent compatibility addon created for personal VR content creation, made with help of copilot AI (like Claude but mostly local LLM) and open with the community. **All credit for the core technologies and assets belongs to their respective original creators:**
 
 - **[Vivecraft](https://github.com/Vivecraft/VivecraftMod):** Created and maintained by **jrbudda**, **Techjar**, and the Vivecraft contributors.
 - **[Fresh Moves](https://modrinth.com/resourcepack/fresh-moves):** Created by **Ithan** (and inspired by *Fresh Animations* by **FreshLX**).
