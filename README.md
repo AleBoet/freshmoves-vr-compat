@@ -51,10 +51,14 @@ To use this compatibility patch, make sure you have the following installed:
 
 ## 🗺️ Roadmap
 
+### Planned Features
 - [x] Basic right wrist-orientation to eye-movement mapping for VR immersion.
-- [ ] Support for native hardware **Eye Tracking** (for compatible VR headsets) to drive Fresh Moves eye expressions directly and indipendently from using the right wrist.
+- [ ] **VRChat-style Expression Wheel:** Radial menu triggered via VR controller to toggle preset facial expressions (happy, angry, surprised, blink) on demand.
+- [ ] **Native Eye Tracking Support:** Direct integration with eye-tracking capable VR headsets via OpenXR, decoupling eye movement from hand tracking.
 - [ ] Multi-version branch maintenance (`1.21.11`, `26.2`, and future releases).
 
+### Experimental / R&D Ideas
+- [ ] **Reactive bHaptics Armor:** Reading real-time haptic impact coordinates from bHaptics integration to dynamically highlight hit zones in red on a custom armor texture.
 ---
 
 ## 🙏 Credits & Acknowledgments
