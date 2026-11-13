@@ -22,8 +22,8 @@ Built to bring expressive, dynamic facial animations and eye tracking/wrist-driv
 
 To use this compatibility patch, make sure you have the following installed:
 
-1. **Minecraft:** `[1.21.11 / 26.2]`
-2. **Mod Loader:** `[Fabric]`
+1. **Minecraft:** `1.21.11 / 26.2`
+2. **Mod Loader:** `Fabric`
 3. **[Vivecraft](https://modrinth.com/mod/vivecraft)** (Official VR mod for Minecraft)
 4. **[Fresh Moves](https://www.curseforge.com/minecraft/texture-packs/fresh-moves)** (Animated player expressions resource pack)
 5. **[Entity Model Features (EMF)](https://modrinth.com/mod/entity-model-features)** & **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)** (Required by Fresh Moves)
@@ -37,7 +37,7 @@ To use this compatibility patch, make sure you have the following installed:
 3. Drop the compiled `.jar` from the [Releases](../../releases) page into your `mods` folder.
 4. Launch Minecraft in VR and enjoy expressive player animations!
 5. Doesn't work? Ensure to toggle Fresh Moves texture pack from resource pack options and to re-enable
-6. Bugs or advices? Feeback here!
+6. Bugs or suggestions? Feedback here!
 
 ---
 
@@ -51,7 +51,7 @@ To use this compatibility patch, make sure you have the following installed:
 
 ## 🙏 Credits & Acknowledgments
 
-This project is an independent compatibility addon created for personal VR content creation, made with help of copilot AI (like Claude but mostly local LLM) and open with the community. **All credit for the core technologies and assets belongs to their respective original creators:**
+This project is an independent compatibility addon created for personal VR content creation, made with the help of AI copilots (like Claude but mostly local LLM) and open with the community. **All credit for the core technologies and assets belongs to their respective original creators:**
 
 - **[Vivecraft](https://github.com/Vivecraft/VivecraftMod):** Created and maintained by **jrbudda**, **Techjar**, and the Vivecraft contributors.
 - **[Fresh Moves](https://modrinth.com/resourcepack/fresh-moves):** Created by **Ithan** (and inspired by *Fresh Animations* by **FreshLX**).
