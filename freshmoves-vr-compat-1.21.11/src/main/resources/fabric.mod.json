@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "freshmoves_vr_compat",
+  "version": "${version}",
+  "name": "FreshMoves VR Compat",
+  "description": "Hotfix che applica le animazioni occhi di Fresh Moves (CEM/EMF) al body renderer VR di Vivecraft.",
+  "authors": ["XelaExio"],
+  "contact": {},
+  "license": "LGPL-3.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.freshmoves_vr_compat.FreshMovesVRCompat"
+    ]
+  },
+  "mixins": [
+    "freshmoves_vr_compat.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.11",
+    "vivecraft": "*",
+    "entity_model_features": "*"
+  }
+}
