@@ -1,24 +1,14 @@
-buildscript {
-    repositories {
-        maven {
-            name = "Fabric"
-            url = "https://maven.fabricmc.net/"
-        }
-        mavenCentral()
-    }
-    dependencies {
-        classpath "net.fabricmc:fabric-loom:1.17.13"
-    }
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.4'
+    id 'maven-publish'
 }
-
-apply plugin: 'net.fabricmc.fabric-loom'
-apply plugin: 'maven-publish'
 
 version = project.mod_version
 group = project.maven_group
 
 repositories {
     maven { url 'https://maven.fabricmc.net/' }
+    // Modrinth maven per Vivecraft
     maven {
         url 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }

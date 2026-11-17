@@ -11,7 +11,7 @@ import java.util.Map;
 /**
  * Accessor Mixin su EntityRenderDispatcher.
  *
- * In MC 1.21.x il campo skinMap (che mappa PlayerModelType → AvatarRenderer) è privato.
+ * In MC 26.2 il campo skinMap (che mappa PlayerModelType → AvatarRenderer) è privato.
  * Questo accessor lo espone in modo sicuro senza reflection a runtime,
  * garantendo la compatibilità con eventuali future modifiche al campo.
  *

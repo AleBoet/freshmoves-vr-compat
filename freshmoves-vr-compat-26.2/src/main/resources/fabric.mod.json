@@ -3,7 +3,7 @@
   "id": "freshmoves_vr_compat",
   "version": "${version}",
   "name": "FreshMoves VR Compat",
-  "description": "Sincronizza le animazioni degli occhi di Fresh Moves (EMF) sul corpo VR di Vivecraft. Questa mod risolve il problema per cui il corpo VR di Vivecraft non visualizza gli occhi animati, sincronizzando i ModelPart della testa dai renderer vanilla (già patchati da EMF) ai renderer VR specifici di Vivecraft. Richiede: EMF, ETF e FreshMoves Resource Pack.",
+  "description": "Hotfix that applies Fresh Moves (CEM/EMF) eye animations to the Vivecraft VR body renderer.",
   "authors": ["XelaExio"],
   "contact": {},
   "license": "LGPL-3.0",
