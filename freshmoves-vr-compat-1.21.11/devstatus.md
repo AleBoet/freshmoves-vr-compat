@@ -9,8 +9,8 @@ Compatibility mod for Minecraft 1.21.11 enabling the **Fresh Moves** resource pa
 3. **Consequence**: EMF does not "see" these maps and therefore does not apply the animated eyes to the VR models. VR players appear with a "naked" model.
 
 ## Solution Strategy (The "How")
-*   **Critical Constraint**: We cannot replace the entire `ModelPart head` instance of the VR renderer with the vanilla renderer's instance. If we did, both renderers would share the same object, causing transformation conflicts (e.g., the head moving in two different directions or experiencing incorrect scaling).
-*   **Solution**: The mod performs a **children synchronization**. It identifies the `head` model of the vanilla renderer (already patched by EMF) and copies only the child nodes added by EMF into the VR renderer's `head` model. This allows the VR head to keep its own independent geometry/position while acquiring only the animated eye part.
+*   **Critical Constraint**: We cannot replace the entire `ModelPart head` instance of the VR renderer with the vanilla renderer's instance. If we did, both renderers would share the same object, causing transformation conflicts (e.g., the head moving in two directions at once or experiencing incorrect scaling).
+*   **Solution**: The mod performs a **children synchronization**. It identifies the `head` model of the vanilla renderer (already patched by EMF) and copies only the child nodes added by EMF into the VR renderer's `head` model. This allows the VR head to keep its own independent geometry/position, while acquiring only the animated eye part.
 
 ## Implementation Details
 *   **JVM Reflection**: Since the `head` field in the `HumanoidModel` class is `final`, it cannot be overwritten via standard Mixin bytecode. The mod uses reflection to access and modify the `children` field (a `Map<String, ModelPart>`).

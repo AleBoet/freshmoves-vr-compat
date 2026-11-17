@@ -14,9 +14,9 @@ Without this mod, Fresh Moves' animated eyes work correctly in vanilla third-per
 ## Technical Overview
 
 ### The Problem
-Fresh Moves uses **EMF (Entity Model Features)** to inject animated eye sub-parts as children of the `ModelPart head`. EMF performs this by iterating the standard `EntityRenderDispatcher.playerRenderers` map.
+Fresh Moves uses **EMF (Entity Model Features)** to inject animated eye sub-parts as children (*children*) of the `ModelPart head`. EMF performs this by iterating the standard `EntityRenderDispatcher.playerRenderers` map.
 
-**Vivecraft**, however, registers its VR renderers in separate internal maps:
+**Vivecraft**, however, registers its own VR renderers in internal separate maps:
 - `vivecraft$getSkinMapVRVanilla`
 - `vivecraft$getSkinMapVRArms`
 - `vivecraft$getSkinMapVRLegs`
@@ -31,9 +31,6 @@ The mod performs a **children synchronization** between the vanilla renderer (al
 **Implementation**: 
 - The synchronization uses **JVM Reflection** on the `ModelPart.children` field (a `Map<String, ModelPart>`) because the `head` field in `HumanoidModel` is `final` and cannot be modified via standard Mixin bytecode.
 - The sync is triggered at the first game tick and after any resource reload (e.g., `F3+T`).
-
-### Why isn't this a fix in Vivecraft?
-The ideal long-term solution would be for Vivecraft to register its `VRPlayerRenderer` instances in the standard `playerRenderers` map, making them automatically visible to EMF. However, this would require significant architectural changes to the Vivecraft codebase.
 
 ---
 
