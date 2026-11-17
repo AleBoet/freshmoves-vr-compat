@@ -21,7 +21,7 @@ public class FreshMovesVRCompat implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("[FreshMovesVRCompat] Mod caricato.");
+        LOGGER.info("[FreshMovesVRCompat] Mod loaded.");
     }
 
     public static void syncHeadModelToVRRenderers() {
@@ -37,12 +37,12 @@ public class FreshMovesVRCompat implements ClientModInitializer {
             vrArmsMap    = (Map<?, ?>) extClass.getMethod("vivecraft$getSkinMapVRArms").invoke(dispatcher);
             vrLegsMap    = (Map<?, ?>) extClass.getMethod("vivecraft$getSkinMapVRLegs").invoke(dispatcher);
         } catch (Exception e) {
-            LOGGER.warn("[FreshMovesVRCompat] Vivecraft non trovato: {}", e.getMessage());
+            LOGGER.warn("[FreshMovesVRCompat] Vivecraft not found: {}", e.getMessage());
             return;
         }
 
         if (vrVanillaMap.isEmpty()) {
-            LOGGER.warn("[FreshMovesVRCompat] VRPlayerRenderer non ancora inizializzati.");
+            LOGGER.warn("[FreshMovesVRCompat] VRPlayerRenderer not yet initialized.");
             return;
         }
 
@@ -59,13 +59,13 @@ public class FreshMovesVRCompat implements ClientModInitializer {
 
             // Usa l'Accessor Mixin: Loom ha già rimappato "head" → nome intermediary
             if (!(vanillaModel instanceof MixinHumanoidModel emfModel)) {
-                LOGGER.warn("[FreshMovesVRCompat] Modello vanilla non è HumanoidModel per {}.", modelType);
+                LOGGER.warn("[FreshMovesVRCompat] Vanilla model is not HumanoidModel for {}.", modelType);
                 continue;
             }
 
             ModelPart emfHead = emfModel.freshmovesVR_getHead();
             if (emfHead == null) {
-                LOGGER.warn("[FreshMovesVRCompat] Head null per {}.", modelType);
+                LOGGER.warn("[FreshMovesVRCompat] Head is null for {}.", modelType);
                 continue;
             }
 
@@ -74,7 +74,7 @@ public class FreshMovesVRCompat implements ClientModInitializer {
             applyHead(vrLegsMap.get(modelType),    emfHead, modelType);
         }
 
-        LOGGER.info("[FreshMovesVRCompat] Sync occhi completato.");
+        LOGGER.info("[FreshMovesVRCompat] Eye sync complete.");
     }
 
     private static void applyHead(Object vrRenderer, ModelPart emfHead, PlayerModelType type) {
@@ -109,7 +109,7 @@ public class FreshMovesVRCompat implements ClientModInitializer {
                 }
             }
             if (childrenField == null) {
-                LOGGER.warn("[FreshMovesVRCompat] Campo children non trovato per {}.", type);
+                LOGGER.warn("[FreshMovesVRCompat] Children field not found for {}.", type);
                 return;
             }
 
@@ -123,7 +123,7 @@ public class FreshMovesVRCompat implements ClientModInitializer {
             vrChildren.putAll(emfChildren);
 
         } catch (Exception e) {
-            LOGGER.error("[FreshMovesVRCompat] Errore sync {} : {}", type, e.getMessage());
+            LOGGER.error("[FreshMovesVRCompat] Sync error for {} : {}", type, e.getMessage());
         }
     }
 }

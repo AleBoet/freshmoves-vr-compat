@@ -1,28 +1,28 @@
 # Dev Status & Technical Context
 
-## Obiettivo del Progetto
-Mod compatibilità per Minecraft 1.21.11 che permette al resource pack **Fresh Moves** (che usa **EMF** per animare gli occhi) di funzionare correttamente sul client VR **Vivecraft**.
+## Project Objective
+Compatibility mod for Minecraft 1.21.11 enabling the **Fresh Moves** resource pack (eye animations via **EMF**) to work correctly on the **Vivecraft** VR client.
 
-## Problema Tecnico (Il "Perché")
-1. **EMF Behavior**: Il mod EMF injecta sub-part animate degli occhi come figli (*children*) del `ModelPart head` del player. Lo fa iterando la mappa standard `EntityRenderDispatcher.playerRenderers`.
-2. **Vivecraft Isolation**: Vivecraft registra i propri renderer VR in mappe interne separate (es. `vivecraft$getSkinMapVRVanilla`, `vivecraft$getSkinMapVRArms`, `vivecraft$getSkinMapVRLegs`).
-3. **Conseguenza**: EMF non "vede" queste mappe e quindi non applica gli occhi animati ai modelli VR. I giocatori in VR appaiono con il modello "nudo".
+## Technical Problem (The "Why")
+1. **EMF Behavior**: EMF injects animated eye sub-parts as children (*children*) of the `ModelPart head` of the player. It does this by iterating the standard `EntityRenderDispatcher.playerRenderers` map.
+2. **Vivecraft Isolation**: Vivecraft registers its own VR renderers in internal separate maps (e.g., `vivecraft$getSkinMapVRVanilla`, `vivecraft$getSkinMapVRArms`, `vivecraft$getSkinMapVRLegs`).
+3. **Consequence**: EMF does not "see" these maps and therefore does not apply the animated eyes to the VR models. VR players appear with a "naked" model.
 
-## Strategia di Risoluzione (Il "Come")
-*   **Vincolo Critico**: Non possiamo sostituire l'intera istanza `ModelPart head` del renderer VR con quella del renderer vanilla. Se lo facessimo, entrambi i renderer condividerebbero lo stesso oggetto, causando conflitti di trasformazione (es. la testa che si muove in due direzioni diverse o che subisce scale errate).
-*   **Soluzione**: Il mod esegue una **sincronizzazione dei figli (children)**. Identifica il modello `head` del renderer vanilla (già patchato da EMF) e copia solo i nodi figli aggiunti da EMF nel modello `head` del renderer VR. In questo modo, il VR mantiene la propria geometria base, ma acquisisce la parte animata degli occhi.
+## Solution Strategy (The "How")
+*   **Critical Constraint**: We cannot replace the entire `ModelPart head` instance of the VR renderer with the vanilla renderer's instance. If we did, both renderers would share the same object, causing transformation conflicts (e.g., the head moving in two different directions or experiencing incorrect scaling).
+*   **Solution**: The mod performs a **children synchronization**. It identifies the `head` model of the vanilla renderer (already patched by EMF) and copies only the child nodes added by EMF into the VR renderer's `head` model. This allows the VR head to keep its own independent geometry/position while acquiring only the animated eye part.
 
-## Dettagli Implementativi
-*   **Reflection JVM**: Poiché il campo `head` della classe `HumanoidModel` è `final`, non è possibile sovrascriverlo tramite Mixin standard. Il mod usa la reflection per accedere e modificare il campo `children` (di tipo `Map<String, ModelPart>`).
-*   **Trigger di Sincronizzazione**:
-    *   Al primo tick di gioco (caricamento iniziale).
-    *   Dopo ogni reload delle risorse (comando `F3+T` o cambio resource pack).
+## Implementation Details
+*   **JVM Reflection**: Since the `head` field in the `HumanoidModel` class is `final`, it cannot be overwritten via standard Mixin bytecode. The mod uses reflection to access and modify the `children` field (a `Map<String, ModelPart>`).
+*   **Sync Triggers**:
+    *   On the first game tick (initial load).
+    *   After every resource reload (e.g., `F3+T` or resource pack change).
 
 ---
 
-## Cronologia Versioni
+## Version History
 
 ### 0.1.1
-- Implementazione del sistema di sincronizzazione dei figli tramite reflection.
-- Fix: Occhi animati ora visibili correttamente sul corpo VR.
-- Supporto per le mappe `VRVanilla`, `VRArms` e `VRLegs`.
+- Implemented children synchronization system via reflection.
+- Fix: Animated eyes now visible correctly on the VR body.
+- Support for `VRVanilla`, `VRArms`, and `VRLegs` maps.
