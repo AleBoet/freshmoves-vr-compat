@@ -29,7 +29,7 @@ Built to bring expressive, dynamic facial animations and eye tracking/wrist-driv
 
 To use this compatibility patch, make sure you have the following installed:
 
-1. **Minecraft:** `1.21.11 / 26.2`
+1. **Minecraft:** `1.20.1 (Soon) / 1.21.1 (Soon) / 1.21.11 / 26.1 / 26.1.1 / 26.1.2 / 26.2 / 26.3 / 26.4 (Soon)`
 2. **Mod Loader:** `Fabric`
 3. **[Vivecraft](https://modrinth.com/mod/vivecraft)** (Official VR mod for Minecraft)
 4. **[Fresh Moves](https://www.curseforge.com/minecraft/texture-packs/fresh-moves)** (Animated player expressions resource pack)
@@ -53,12 +53,14 @@ To use this compatibility patch, make sure you have the following installed:
 
 ### Planned Features
 - [x] Basic right wrist-orientation to eye-movement mapping for VR immersion.
+- [x] Cross-version JAR 26.x (26.1, 26.1.1, 26.1.2, 26.2, 26.3 and potentially 26.4 when released)
 - [ ] **VRChat-style Expression Wheel:** Radial menu triggered via VR controller to toggle preset facial expressions (happy, angry, surprised, blink) on demand.
-- [ ] **Native Eye Tracking Support:** Direct integration with eye-tracking capable VR headsets via OpenXR, decoupling eye movement from hand tracking.
+
 - [ ] Multi-version branch maintenance (`1.21.11`, `26.2`, and future releases).
 
-### Experimental / R&D Ideas
+### Experimental / R&D Ideas for a new mod
 - [ ] **Reactive bHaptics Armor:** Reading real-time haptic impact coordinates from bHaptics integration to dynamically highlight hit zones in red on a custom armor texture.
+- [ ] **Native Eye Tracking Support:** Direct integration with eye-tracking capable VR headsets via OpenXR, decoupling eye movement from hand tracking.
 ---
 
 ## 🙏 Credits & Acknowledgments
