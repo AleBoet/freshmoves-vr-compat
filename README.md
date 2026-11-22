@@ -29,8 +29,8 @@ Built to bring expressive, dynamic facial animations and eye tracking/wrist-driv
 
 To use this compatibility patch, make sure you have the following installed:
 
-1. **Minecraft:** `1.20.1 (Soon) / 1.21.1 (Soon) / 1.21.11 / 26.1 / 26.1.1 / 26.1.2 / 26.2 / 26.3 / 26.4 (Soon)`
-2. **Mod Loader:** `Fabric`
+1. **Minecraft:** `1.19.2 (TBD) / 1.20.1 (TBD) / 1.21.1 (Soon) / 1.21.11 / 26.1 / 26.1.1 / 26.1.2 / 26.2 / 26.3 / 26.4 (Soon)`
+2. **Mod Loader:** `Fabric` / `NeoForge (TBD)`
 3. **[Vivecraft](https://modrinth.com/mod/vivecraft)** (Official VR mod for Minecraft)
 4. **[Fresh Moves](https://www.curseforge.com/minecraft/texture-packs/fresh-moves)** (Animated player expressions resource pack)
 5. **Configure your Skin:** Make sure your player skin follows the official **[Fresh Moves](https://github.com/IthanMendoza/Fresh-Moves/wiki) skin format** (eye placement/template), otherwise the animated eye expressions will not align properly.
@@ -53,9 +53,9 @@ To use this compatibility patch, make sure you have the following installed:
 
 ### Planned Features
 - [x] Basic right wrist-orientation to eye-movement mapping for VR immersion.
-- [x] Cross-version JAR 26.x (`26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3` and potentially `26.4` when released)
+- [x] Cross-version JAR 26.x (`26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3` and `26.4` when released)
 - [ ] **VRChat-style Expression Wheel:** Radial menu triggered via VR controller to toggle preset facial expressions (happy, angry, surprised, blink) on demand.
-- [ ] Multi-version branch maintenance (`1.20.1`, `1.21.1`, `1.21.11`, `26.x`, and future releases).
+- [ ] Multi-version branch maintenance (`1.19.2`, `1.20.1`, `1.21.1`, `1.21.11`, `26.x`, and future releases).
 - [ ] See if it’s possible to have the Fresh Moves texture pack load automatically upon startup, rather than having to do it manually.
 
 ### Experimental / R&D Ideas for brand-new mod
