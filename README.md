@@ -53,9 +53,10 @@ To use this compatibility patch, make sure you have the following installed:
 
 ### Planned Features
 - [x] Basic right wrist-orientation to eye-movement mapping for VR immersion.
-- [x] Cross-version JAR 26.x (26.1, 26.1.1, 26.1.2, 26.2, 26.3 and potentially 26.4 when released)
+- [x] Cross-version JAR 26.x (`26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3` and potentially `26.4` when released)
 - [ ] **VRChat-style Expression Wheel:** Radial menu triggered via VR controller to toggle preset facial expressions (happy, angry, surprised, blink) on demand.
 - [ ] Multi-version branch maintenance (`1.20.1`, `1.21.1`, `1.21.11`, `26.x`, and future releases).
+- [ ] See if it’s possible to have the Fresh Moves texture pack load automatically upon startup, rather than having to do it manually.
 
 ### Experimental / R&D Ideas for brand-new mod
 - [ ] **Reactive bHaptics Armor:** Reading real-time haptic impact coordinates from bHaptics integration to dynamically highlight hit zones in red on a custom armor texture.
