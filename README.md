@@ -68,7 +68,7 @@ To use this compatibility patch, make sure you have the following installed:
 This project is an independent compatibility addon created for personal VR content creation, made with the help of AI copilots (like Claude but mostly local LLM) and open with the community. **All credit for the core technologies and assets belongs to their respective original creators:**
 
 - **[Vivecraft](https://github.com/Vivecraft/VivecraftMod):** Created and maintained by **jrbudda**, **Techjar**, and the Vivecraft contributors.
-- **[Fresh Moves](https://modrinth.com/resourcepack/fresh-moves):** Created by **Ithan** (and inspired by *Fresh Animations* by **FreshLX**).
+- **[Fresh Moves](https://www.curseforge.com/minecraft/texture-packs/fresh-moves):** Created by **Ithan** (and inspired by *Fresh Animations* by **FreshLX**).
 - **[Entity Model Features (EMF)](https://github.com/Traben-0/Entity_Model_Features):** Created by **Traben**.
 
 *Note: This repository does not include or redistribute any proprietary assets, textures, or models from Fresh Moves or Vivecraft.*
