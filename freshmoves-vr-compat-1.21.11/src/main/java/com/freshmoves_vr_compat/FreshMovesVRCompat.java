@@ -28,7 +28,7 @@ public class FreshMovesVRCompat implements ClientModInitializer {
         Minecraft mc = Minecraft.getInstance();
         EntityRenderDispatcher dispatcher = mc.getEntityRenderDispatcher();
 
-        // Accedi alle mappe VR di Vivecraft via reflection (zero dipendenza compile-time)
+        // Access Vivecraft VR maps via reflection (zero compile-time dependency)
         Map<?, ?> vrVanillaMap, vrArmsMap, vrLegsMap;
         try {
             Class<?> extClass = Class.forName(
@@ -46,7 +46,7 @@ public class FreshMovesVRCompat implements ClientModInitializer {
             return;
         }
 
-        // Skinmap vanilla (già patchata da EMF) tramite Accessor Mixin
+        // Vanilla Skinmap (already patched by EMF) via Accessor Mixin
         Map<PlayerModelType, AvatarRenderer<?>> vanillaSkinMap =
             ((MixinEntityRenderDispatcher) dispatcher).getSkinMap();
 
@@ -54,10 +54,10 @@ public class FreshMovesVRCompat implements ClientModInitializer {
             AvatarRenderer<?> vanillaRenderer = vanillaSkinMap.get(modelType);
             if (vanillaRenderer == null) continue;
 
-            // getModel() è un metodo pubblico di LivingEntityRenderer
+            // getModel() is a public method of LivingEntityRenderer
             Object vanillaModel = vanillaRenderer.getModel();
 
-            // Usa l'Accessor Mixin: Loom ha già rimappato "head" → nome intermediary
+            // Use the Accessor Mixin: Loom has already remapped "head" → intermediary name
             if (!(vanillaModel instanceof MixinHumanoidModel emfModel)) {
                 LOGGER.warn("[FreshMovesVRCompat] Vanilla model is not HumanoidModel for {}.", modelType);
                 continue;
@@ -85,22 +85,19 @@ public class FreshMovesVRCompat implements ClientModInitializer {
             if (!(vrModel instanceof MixinHumanoidModel vrHumanoid)) return;
 
             ModelPart vrHead = vrHumanoid.freshmovesVR_getHead();
-            if (vrHead == null || vrHead == emfHead) return; // già sincronizzato o null
+            if (vrHead == null || vrHead == emfHead) return; // already synchronized or null
 
-            // NON sostituiamo l'istanza di 'head' — il renderer VR e quello vanilla
-            // condividerebbero lo stesso oggetto e le sue trasformazioni si
-            // "inquinerebbero" a vicenda (testa gigante, inside della skin visibile).
-            //
-            // Strategia corretta: copiare solo i children dell'EMF head nel VR head.
-            // I children di Fresh Moves (sub-part occhi animati) sono gli unici nuovi
-            // nodi aggiunti da EMF; la geometria base della testa (hat, face) rimane
-            // quella del VR renderer.
+            /* We do NOT replace the 'head' instance — the VR renderer and the vanilla renderer would end up sharing the same object, and their transformations would
+            "pollute" each other (resulting in a giant head or the inside of the skin becoming visible).
+            
+            The correct strategy: copy only the children of the EMF 'head' into the VR 'head'. The children from 'Fresh Moves' (sub-parts like animated eyes) are the only new
+            nodes added by EMF; the base geometry of the head (hat, face) remains that of the VR renderer. */
             java.lang.reflect.Field childrenField = null;
             for (java.lang.reflect.Field f : ModelPart.class.getDeclaredFields()) {
                 if (Map.class.isAssignableFrom(f.getType())) {
                     f.setAccessible(true);
                     Object val = f.get(emfHead);
-                    // Il campo 'children' contiene ModelPart come values
+                    // The 'children' field contains ModelPart as values
                     if (val instanceof Map<?, ?> m && !m.isEmpty()
                             && m.values().iterator().next() instanceof ModelPart) {
                         childrenField = f;
@@ -118,8 +115,7 @@ public class FreshMovesVRCompat implements ClientModInitializer {
             @SuppressWarnings("unchecked")
             Map<String, ModelPart> vrChildren  = (Map<String, ModelPart>) childrenField.get(vrHead);
 
-            // Aggiunge/sovrascrive nel VR head solo i children che EMF ha aggiunto
-            // (es. gli occhi animati); non tocca i children vanilla (hat, face...).
+            // It adds/overwrites only the children added by EMF (e.g., animated eyes) within the VR head; it does not touch the vanilla children (hat, face, etc.).
             vrChildren.putAll(emfChildren);
 
         } catch (Exception e) {
