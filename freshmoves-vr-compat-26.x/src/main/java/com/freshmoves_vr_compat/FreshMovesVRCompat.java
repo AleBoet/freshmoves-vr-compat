@@ -85,7 +85,7 @@ public class FreshMovesVRCompat implements ClientModInitializer {
             if (!(vrModel instanceof MixinHumanoidModel vrHumanoid)) return;
 
             ModelPart vrHead = vrHumanoid.freshmovesVR_getHead();
-            if (vrHead == null || vrHead == emfHead) return; // già sincronizzato o null
+            if (vrHead == null || vrHead == emfHead) return; // already synchronized or null
 
             /* We do NOT replace the 'head' instance — the VR renderer and the vanilla renderer would end up sharing the same object, and their transformations would
             "pollute" each other (resulting in a giant head or the inside of the skin becoming visible).
