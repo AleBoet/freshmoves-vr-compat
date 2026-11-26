@@ -3,7 +3,7 @@
   "id": "freshmoves_vr_compat",
   "version": "${version}",
   "name": "FreshMoves VR Compat",
-  "description": "Hotfix che applica le animazioni occhi di Fresh Moves (CEM/EMF) al body renderer VR di Vivecraft.",
+  "description": "Hotfix that applies Fresh Moves (CEM/EMF) eye animations to the Vivecraft VR body renderer.",
   "authors": ["XelaExio"],
   "contact": {},
   "license": "LGPL-3.0",
