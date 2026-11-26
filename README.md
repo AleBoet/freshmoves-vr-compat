@@ -29,7 +29,7 @@ Built to bring expressive, dynamic facial animations and eye tracking/wrist-driv
 
 To use this compatibility patch, make sure you have the following installed:
 
-1. **Minecraft:** `1.19.2 (TBD) / 1.20.1 (TBD) / 1.21.1 (Soon) / 1.21.11 / 26.1 / 26.1.1 / 26.1.2 / 26.2 / 26.3 / 26.4 (Soon)`
+1. **Minecraft:** `1.19.2 (TBD) / 1.20.1 (TBD) / 1.21.1 (Soon) / 1.21.11 / 26.1-26.3 / 26.4 (Soon)`
 2. **Mod Loader:** `Fabric` / `NeoForge (TBD)`
 3. **[Vivecraft](https://modrinth.com/mod/vivecraft)** (Official VR mod for Minecraft)
 4. **[Fresh Moves](https://www.curseforge.com/minecraft/texture-packs/fresh-moves)** (Animated player expressions resource pack)
