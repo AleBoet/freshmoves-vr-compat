@@ -18,8 +18,8 @@ public class MixinMinecraft {
     private boolean freshmovesVR_synced = false;
 
     /**
-     * Gira sul primo tick di gioco, che è sempre DOPO che tutte le risorse
-     * (inclusi i modelli EMF) sono state caricate. Questo copre l'avvio.
+    * It runs on the first game tick, which is always AFTER all resources
+     * (including EMF models) have been loaded. This covers startup.
      */
     @Inject(method = "tick", at = @At("HEAD"))
     private void freshmovesVR_onFirstTick(CallbackInfo ci) {
@@ -30,8 +30,8 @@ public class MixinMinecraft {
     }
 
     /**
-     * Gira dopo F3+T o cambio resource pack, per mantenere il sync
-     * anche dopo un reload manuale.
+    * Runs after F3+T or a resource pack change, to maintain sync
+     * even after a manual reload.
      */
     @Inject(
         method = "reloadResourcePacks()Ljava/util/concurrent/CompletableFuture;",
@@ -40,7 +40,7 @@ public class MixinMinecraft {
     private void freshmovesVR_onReloadReturn(
         CallbackInfoReturnable<CompletableFuture<Void>> cir)
     {
-        freshmovesVR_synced = false; // resetta così il primo tick dopo reload lo ri-trigghera
+        freshmovesVR_synced = false; // Reset it this way, so the first tick after a reload triggers it again.
         cir.getReturnValue().thenAcceptAsync(
             v -> {
                 freshmovesVR_synced = true;
