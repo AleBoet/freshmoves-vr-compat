@@ -1,7 +1,7 @@
 # Dev Status & Technical Context
 
 ## Project Objective
-Compatibility mod for Minecraft 1.21.x enabling the **Fresh Moves** resource pack (eye animations via **EMF**) to work correctly on the **Vivecraft** VR client.
+Compatibility mod for Minecraft 1.21.11 enabling the **Fresh Moves** resource pack (eye animations via **EMF**) to work correctly on the **Vivecraft** VR client.
 
 ## Technical Problem (The "Why")
 1. **EMF Behavior**: EMF injects animated eye sub-parts as children (*children*) of the `ModelPart head` of the player. It does this by iterating the standard `EntityRenderDispatcher.playerRenderers` map.
